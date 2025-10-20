@@ -65,6 +65,7 @@
     messages: 52100 - 52499
     commands: 52100 - 52499
   -->
+  <include>qgroundcontrol.xml</include>
   <!--Next range to allocate range of IDs:
     messages: 52500 - 52599 (< 60000)
     commands: 52500 - 52599 (< 60000)
