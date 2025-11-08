@@ -5,13 +5,16 @@
         <messages>
 
                 <message id="12922" name="MPPT_STATUS">
-            <description>MPPT module status, volts, amps, etc.</description>
-            <field type="uint64_t" name="timestamp">Timestamp (us)</field>
-            <field type="float" name="input_voltage">Input Voltage (V)</field>
-
-            <field type="float" name="input_current">Input Current (A)</field> 
-            <field type="float" name="output_voltage">Output Voltage (V)</field>
-            <field type="float" name="output_current">Output Current (A)</field>
+                    <description>MPPT STATUS</description>
+                    <field type="uint64_t" name="timestamp"></field>
+                    <field type="float" name="input_voltage_1"></field>
+                    <field type="float" name="input_current_1"></field>
+                    <field type="float" name="output_voltage_1"></field>
+                    <field type="float" name="output_current_1"></field>
+                    <field type="float" name="input_voltage_2"></field>
+                    <field type="float" name="input_current_2"></field>
+                    <field type="float" name="output_voltage_2"></field>
+                    <field type="float" name="output_current_2"></field>
         </message>
     </messages>
 </mavlink>
