@@ -5,20 +5,26 @@
 
 
 typedef struct __mavlink_mppt_status_t {
- uint64_t timestamp; /*<  Timestamp (us)*/
- float input_voltage; /*<  Input Voltage (V)*/
- float input_current; /*<  Input Current (A)*/
- float output_voltage; /*<  Output Voltage (V)*/
- float output_current; /*<  Output Current (A)*/
+ uint64_t timestamp; /*<  */
+ float input_voltage_1; /*<  */
+ float input_current_1; /*<  */
+ float output_voltage_1; /*<  */
+ float output_current_1; /*<  */
+ float temperature_1; /*<  */
+ float input_voltage_2; /*<  */
+ float input_current_2; /*<  */
+ float output_voltage_2; /*<  */
+ float output_current_2; /*<  */
+ float temperature_2; /*<  */
 } mavlink_mppt_status_t;
 
-#define MAVLINK_MSG_ID_MPPT_STATUS_LEN 24
-#define MAVLINK_MSG_ID_MPPT_STATUS_MIN_LEN 24
-#define MAVLINK_MSG_ID_12922_LEN 24
-#define MAVLINK_MSG_ID_12922_MIN_LEN 24
+#define MAVLINK_MSG_ID_MPPT_STATUS_LEN 48
+#define MAVLINK_MSG_ID_MPPT_STATUS_MIN_LEN 48
+#define MAVLINK_MSG_ID_12922_LEN 48
+#define MAVLINK_MSG_ID_12922_MIN_LEN 48
 
-#define MAVLINK_MSG_ID_MPPT_STATUS_CRC 237
-#define MAVLINK_MSG_ID_12922_CRC 237
+#define MAVLINK_MSG_ID_MPPT_STATUS_CRC 170
+#define MAVLINK_MSG_ID_12922_CRC 170
 
 
 
@@ -26,23 +32,35 @@ typedef struct __mavlink_mppt_status_t {
 #define MAVLINK_MESSAGE_INFO_MPPT_STATUS { \
     12922, \
     "MPPT_STATUS", \
-    5, \
+    11, \
     {  { "timestamp", NULL, MAVLINK_TYPE_UINT64_T, 0, 0, offsetof(mavlink_mppt_status_t, timestamp) }, \
-         { "input_voltage", NULL, MAVLINK_TYPE_FLOAT, 0, 8, offsetof(mavlink_mppt_status_t, input_voltage) }, \
-         { "input_current", NULL, MAVLINK_TYPE_FLOAT, 0, 12, offsetof(mavlink_mppt_status_t, input_current) }, \
-         { "output_voltage", NULL, MAVLINK_TYPE_FLOAT, 0, 16, offsetof(mavlink_mppt_status_t, output_voltage) }, \
-         { "output_current", NULL, MAVLINK_TYPE_FLOAT, 0, 20, offsetof(mavlink_mppt_status_t, output_current) }, \
+         { "input_voltage_1", NULL, MAVLINK_TYPE_FLOAT, 0, 8, offsetof(mavlink_mppt_status_t, input_voltage_1) }, \
+         { "input_current_1", NULL, MAVLINK_TYPE_FLOAT, 0, 12, offsetof(mavlink_mppt_status_t, input_current_1) }, \
+         { "output_voltage_1", NULL, MAVLINK_TYPE_FLOAT, 0, 16, offsetof(mavlink_mppt_status_t, output_voltage_1) }, \
+         { "output_current_1", NULL, MAVLINK_TYPE_FLOAT, 0, 20, offsetof(mavlink_mppt_status_t, output_current_1) }, \
+         { "temperature_1", NULL, MAVLINK_TYPE_FLOAT, 0, 24, offsetof(mavlink_mppt_status_t, temperature_1) }, \
+         { "input_voltage_2", NULL, MAVLINK_TYPE_FLOAT, 0, 28, offsetof(mavlink_mppt_status_t, input_voltage_2) }, \
+         { "input_current_2", NULL, MAVLINK_TYPE_FLOAT, 0, 32, offsetof(mavlink_mppt_status_t, input_current_2) }, \
+         { "output_voltage_2", NULL, MAVLINK_TYPE_FLOAT, 0, 36, offsetof(mavlink_mppt_status_t, output_voltage_2) }, \
+         { "output_current_2", NULL, MAVLINK_TYPE_FLOAT, 0, 40, offsetof(mavlink_mppt_status_t, output_current_2) }, \
+         { "temperature_2", NULL, MAVLINK_TYPE_FLOAT, 0, 44, offsetof(mavlink_mppt_status_t, temperature_2) }, \
          } \
 }
 #else
 #define MAVLINK_MESSAGE_INFO_MPPT_STATUS { \
     "MPPT_STATUS", \
-    5, \
+    11, \
     {  { "timestamp", NULL, MAVLINK_TYPE_UINT64_T, 0, 0, offsetof(mavlink_mppt_status_t, timestamp) }, \
-         { "input_voltage", NULL, MAVLINK_TYPE_FLOAT, 0, 8, offsetof(mavlink_mppt_status_t, input_voltage) }, \
-         { "input_current", NULL, MAVLINK_TYPE_FLOAT, 0, 12, offsetof(mavlink_mppt_status_t, input_current) }, \
-         { "output_voltage", NULL, MAVLINK_TYPE_FLOAT, 0, 16, offsetof(mavlink_mppt_status_t, output_voltage) }, \
-         { "output_current", NULL, MAVLINK_TYPE_FLOAT, 0, 20, offsetof(mavlink_mppt_status_t, output_current) }, \
+         { "input_voltage_1", NULL, MAVLINK_TYPE_FLOAT, 0, 8, offsetof(mavlink_mppt_status_t, input_voltage_1) }, \
+         { "input_current_1", NULL, MAVLINK_TYPE_FLOAT, 0, 12, offsetof(mavlink_mppt_status_t, input_current_1) }, \
+         { "output_voltage_1", NULL, MAVLINK_TYPE_FLOAT, 0, 16, offsetof(mavlink_mppt_status_t, output_voltage_1) }, \
+         { "output_current_1", NULL, MAVLINK_TYPE_FLOAT, 0, 20, offsetof(mavlink_mppt_status_t, output_current_1) }, \
+         { "temperature_1", NULL, MAVLINK_TYPE_FLOAT, 0, 24, offsetof(mavlink_mppt_status_t, temperature_1) }, \
+         { "input_voltage_2", NULL, MAVLINK_TYPE_FLOAT, 0, 28, offsetof(mavlink_mppt_status_t, input_voltage_2) }, \
+         { "input_current_2", NULL, MAVLINK_TYPE_FLOAT, 0, 32, offsetof(mavlink_mppt_status_t, input_current_2) }, \
+         { "output_voltage_2", NULL, MAVLINK_TYPE_FLOAT, 0, 36, offsetof(mavlink_mppt_status_t, output_voltage_2) }, \
+         { "output_current_2", NULL, MAVLINK_TYPE_FLOAT, 0, 40, offsetof(mavlink_mppt_status_t, output_current_2) }, \
+         { "temperature_2", NULL, MAVLINK_TYPE_FLOAT, 0, 44, offsetof(mavlink_mppt_status_t, temperature_2) }, \
          } \
 }
 #endif
@@ -53,32 +71,50 @@ typedef struct __mavlink_mppt_status_t {
  * @param component_id ID of this component (e.g. 200 for IMU)
  * @param msg The MAVLink message to compress the data into
  *
- * @param timestamp  Timestamp (us)
- * @param input_voltage  Input Voltage (V)
- * @param input_current  Input Current (A)
- * @param output_voltage  Output Voltage (V)
- * @param output_current  Output Current (A)
+ * @param timestamp  
+ * @param input_voltage_1  
+ * @param input_current_1  
+ * @param output_voltage_1  
+ * @param output_current_1  
+ * @param temperature_1  
+ * @param input_voltage_2  
+ * @param input_current_2  
+ * @param output_voltage_2  
+ * @param output_current_2  
+ * @param temperature_2  
  * @return length of the message in bytes (excluding serial stream start sign)
  */
 static inline uint16_t mavlink_msg_mppt_status_pack(uint8_t system_id, uint8_t component_id, mavlink_message_t* msg,
-                               uint64_t timestamp, float input_voltage, float input_current, float output_voltage, float output_current)
+                               uint64_t timestamp, float input_voltage_1, float input_current_1, float output_voltage_1, float output_current_1, float temperature_1, float input_voltage_2, float input_current_2, float output_voltage_2, float output_current_2, float temperature_2)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_MPPT_STATUS_LEN];
     _mav_put_uint64_t(buf, 0, timestamp);
-    _mav_put_float(buf, 8, input_voltage);
-    _mav_put_float(buf, 12, input_current);
-    _mav_put_float(buf, 16, output_voltage);
-    _mav_put_float(buf, 20, output_current);
+    _mav_put_float(buf, 8, input_voltage_1);
+    _mav_put_float(buf, 12, input_current_1);
+    _mav_put_float(buf, 16, output_voltage_1);
+    _mav_put_float(buf, 20, output_current_1);
+    _mav_put_float(buf, 24, temperature_1);
+    _mav_put_float(buf, 28, input_voltage_2);
+    _mav_put_float(buf, 32, input_current_2);
+    _mav_put_float(buf, 36, output_voltage_2);
+    _mav_put_float(buf, 40, output_current_2);
+    _mav_put_float(buf, 44, temperature_2);
 
         memcpy(_MAV_PAYLOAD_NON_CONST(msg), buf, MAVLINK_MSG_ID_MPPT_STATUS_LEN);
 #else
     mavlink_mppt_status_t packet;
     packet.timestamp = timestamp;
-    packet.input_voltage = input_voltage;
-    packet.input_current = input_current;
-    packet.output_voltage = output_voltage;
-    packet.output_current = output_current;
+    packet.input_voltage_1 = input_voltage_1;
+    packet.input_current_1 = input_current_1;
+    packet.output_voltage_1 = output_voltage_1;
+    packet.output_current_1 = output_current_1;
+    packet.temperature_1 = temperature_1;
+    packet.input_voltage_2 = input_voltage_2;
+    packet.input_current_2 = input_current_2;
+    packet.output_voltage_2 = output_voltage_2;
+    packet.output_current_2 = output_current_2;
+    packet.temperature_2 = temperature_2;
 
         memcpy(_MAV_PAYLOAD_NON_CONST(msg), &packet, MAVLINK_MSG_ID_MPPT_STATUS_LEN);
 #endif
@@ -94,32 +130,50 @@ static inline uint16_t mavlink_msg_mppt_status_pack(uint8_t system_id, uint8_t c
  * @param status MAVLink status structure
  * @param msg The MAVLink message to compress the data into
  *
- * @param timestamp  Timestamp (us)
- * @param input_voltage  Input Voltage (V)
- * @param input_current  Input Current (A)
- * @param output_voltage  Output Voltage (V)
- * @param output_current  Output Current (A)
+ * @param timestamp  
+ * @param input_voltage_1  
+ * @param input_current_1  
+ * @param output_voltage_1  
+ * @param output_current_1  
+ * @param temperature_1  
+ * @param input_voltage_2  
+ * @param input_current_2  
+ * @param output_voltage_2  
+ * @param output_current_2  
+ * @param temperature_2  
  * @return length of the message in bytes (excluding serial stream start sign)
  */
 static inline uint16_t mavlink_msg_mppt_status_pack_status(uint8_t system_id, uint8_t component_id, mavlink_status_t *_status, mavlink_message_t* msg,
-                               uint64_t timestamp, float input_voltage, float input_current, float output_voltage, float output_current)
+                               uint64_t timestamp, float input_voltage_1, float input_current_1, float output_voltage_1, float output_current_1, float temperature_1, float input_voltage_2, float input_current_2, float output_voltage_2, float output_current_2, float temperature_2)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_MPPT_STATUS_LEN];
     _mav_put_uint64_t(buf, 0, timestamp);
-    _mav_put_float(buf, 8, input_voltage);
-    _mav_put_float(buf, 12, input_current);
-    _mav_put_float(buf, 16, output_voltage);
-    _mav_put_float(buf, 20, output_current);
+    _mav_put_float(buf, 8, input_voltage_1);
+    _mav_put_float(buf, 12, input_current_1);
+    _mav_put_float(buf, 16, output_voltage_1);
+    _mav_put_float(buf, 20, output_current_1);
+    _mav_put_float(buf, 24, temperature_1);
+    _mav_put_float(buf, 28, input_voltage_2);
+    _mav_put_float(buf, 32, input_current_2);
+    _mav_put_float(buf, 36, output_voltage_2);
+    _mav_put_float(buf, 40, output_current_2);
+    _mav_put_float(buf, 44, temperature_2);
 
         memcpy(_MAV_PAYLOAD_NON_CONST(msg), buf, MAVLINK_MSG_ID_MPPT_STATUS_LEN);
 #else
     mavlink_mppt_status_t packet;
     packet.timestamp = timestamp;
-    packet.input_voltage = input_voltage;
-    packet.input_current = input_current;
-    packet.output_voltage = output_voltage;
-    packet.output_current = output_current;
+    packet.input_voltage_1 = input_voltage_1;
+    packet.input_current_1 = input_current_1;
+    packet.output_voltage_1 = output_voltage_1;
+    packet.output_current_1 = output_current_1;
+    packet.temperature_1 = temperature_1;
+    packet.input_voltage_2 = input_voltage_2;
+    packet.input_current_2 = input_current_2;
+    packet.output_voltage_2 = output_voltage_2;
+    packet.output_current_2 = output_current_2;
+    packet.temperature_2 = temperature_2;
 
         memcpy(_MAV_PAYLOAD_NON_CONST(msg), &packet, MAVLINK_MSG_ID_MPPT_STATUS_LEN);
 #endif
@@ -138,33 +192,51 @@ static inline uint16_t mavlink_msg_mppt_status_pack_status(uint8_t system_id, ui
  * @param component_id ID of this component (e.g. 200 for IMU)
  * @param chan The MAVLink channel this message will be sent over
  * @param msg The MAVLink message to compress the data into
- * @param timestamp  Timestamp (us)
- * @param input_voltage  Input Voltage (V)
- * @param input_current  Input Current (A)
- * @param output_voltage  Output Voltage (V)
- * @param output_current  Output Current (A)
+ * @param timestamp  
+ * @param input_voltage_1  
+ * @param input_current_1  
+ * @param output_voltage_1  
+ * @param output_current_1  
+ * @param temperature_1  
+ * @param input_voltage_2  
+ * @param input_current_2  
+ * @param output_voltage_2  
+ * @param output_current_2  
+ * @param temperature_2  
  * @return length of the message in bytes (excluding serial stream start sign)
  */
 static inline uint16_t mavlink_msg_mppt_status_pack_chan(uint8_t system_id, uint8_t component_id, uint8_t chan,
                                mavlink_message_t* msg,
-                                   uint64_t timestamp,float input_voltage,float input_current,float output_voltage,float output_current)
+                                   uint64_t timestamp,float input_voltage_1,float input_current_1,float output_voltage_1,float output_current_1,float temperature_1,float input_voltage_2,float input_current_2,float output_voltage_2,float output_current_2,float temperature_2)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_MPPT_STATUS_LEN];
     _mav_put_uint64_t(buf, 0, timestamp);
-    _mav_put_float(buf, 8, input_voltage);
-    _mav_put_float(buf, 12, input_current);
-    _mav_put_float(buf, 16, output_voltage);
-    _mav_put_float(buf, 20, output_current);
+    _mav_put_float(buf, 8, input_voltage_1);
+    _mav_put_float(buf, 12, input_current_1);
+    _mav_put_float(buf, 16, output_voltage_1);
+    _mav_put_float(buf, 20, output_current_1);
+    _mav_put_float(buf, 24, temperature_1);
+    _mav_put_float(buf, 28, input_voltage_2);
+    _mav_put_float(buf, 32, input_current_2);
+    _mav_put_float(buf, 36, output_voltage_2);
+    _mav_put_float(buf, 40, output_current_2);
+    _mav_put_float(buf, 44, temperature_2);
 
         memcpy(_MAV_PAYLOAD_NON_CONST(msg), buf, MAVLINK_MSG_ID_MPPT_STATUS_LEN);
 #else
     mavlink_mppt_status_t packet;
     packet.timestamp = timestamp;
-    packet.input_voltage = input_voltage;
-    packet.input_current = input_current;
-    packet.output_voltage = output_voltage;
-    packet.output_current = output_current;
+    packet.input_voltage_1 = input_voltage_1;
+    packet.input_current_1 = input_current_1;
+    packet.output_voltage_1 = output_voltage_1;
+    packet.output_current_1 = output_current_1;
+    packet.temperature_1 = temperature_1;
+    packet.input_voltage_2 = input_voltage_2;
+    packet.input_current_2 = input_current_2;
+    packet.output_voltage_2 = output_voltage_2;
+    packet.output_current_2 = output_current_2;
+    packet.temperature_2 = temperature_2;
 
         memcpy(_MAV_PAYLOAD_NON_CONST(msg), &packet, MAVLINK_MSG_ID_MPPT_STATUS_LEN);
 #endif
@@ -183,7 +255,7 @@ static inline uint16_t mavlink_msg_mppt_status_pack_chan(uint8_t system_id, uint
  */
 static inline uint16_t mavlink_msg_mppt_status_encode(uint8_t system_id, uint8_t component_id, mavlink_message_t* msg, const mavlink_mppt_status_t* mppt_status)
 {
-    return mavlink_msg_mppt_status_pack(system_id, component_id, msg, mppt_status->timestamp, mppt_status->input_voltage, mppt_status->input_current, mppt_status->output_voltage, mppt_status->output_current);
+    return mavlink_msg_mppt_status_pack(system_id, component_id, msg, mppt_status->timestamp, mppt_status->input_voltage_1, mppt_status->input_current_1, mppt_status->output_voltage_1, mppt_status->output_current_1, mppt_status->temperature_1, mppt_status->input_voltage_2, mppt_status->input_current_2, mppt_status->output_voltage_2, mppt_status->output_current_2, mppt_status->temperature_2);
 }
 
 /**
@@ -197,7 +269,7 @@ static inline uint16_t mavlink_msg_mppt_status_encode(uint8_t system_id, uint8_t
  */
 static inline uint16_t mavlink_msg_mppt_status_encode_chan(uint8_t system_id, uint8_t component_id, uint8_t chan, mavlink_message_t* msg, const mavlink_mppt_status_t* mppt_status)
 {
-    return mavlink_msg_mppt_status_pack_chan(system_id, component_id, chan, msg, mppt_status->timestamp, mppt_status->input_voltage, mppt_status->input_current, mppt_status->output_voltage, mppt_status->output_current);
+    return mavlink_msg_mppt_status_pack_chan(system_id, component_id, chan, msg, mppt_status->timestamp, mppt_status->input_voltage_1, mppt_status->input_current_1, mppt_status->output_voltage_1, mppt_status->output_current_1, mppt_status->temperature_1, mppt_status->input_voltage_2, mppt_status->input_current_2, mppt_status->output_voltage_2, mppt_status->output_current_2, mppt_status->temperature_2);
 }
 
 /**
@@ -211,39 +283,57 @@ static inline uint16_t mavlink_msg_mppt_status_encode_chan(uint8_t system_id, ui
  */
 static inline uint16_t mavlink_msg_mppt_status_encode_status(uint8_t system_id, uint8_t component_id, mavlink_status_t* _status, mavlink_message_t* msg, const mavlink_mppt_status_t* mppt_status)
 {
-    return mavlink_msg_mppt_status_pack_status(system_id, component_id, _status, msg,  mppt_status->timestamp, mppt_status->input_voltage, mppt_status->input_current, mppt_status->output_voltage, mppt_status->output_current);
+    return mavlink_msg_mppt_status_pack_status(system_id, component_id, _status, msg,  mppt_status->timestamp, mppt_status->input_voltage_1, mppt_status->input_current_1, mppt_status->output_voltage_1, mppt_status->output_current_1, mppt_status->temperature_1, mppt_status->input_voltage_2, mppt_status->input_current_2, mppt_status->output_voltage_2, mppt_status->output_current_2, mppt_status->temperature_2);
 }
 
 /**
  * @brief Send a mppt_status message
  * @param chan MAVLink channel to send the message
  *
- * @param timestamp  Timestamp (us)
- * @param input_voltage  Input Voltage (V)
- * @param input_current  Input Current (A)
- * @param output_voltage  Output Voltage (V)
- * @param output_current  Output Current (A)
+ * @param timestamp  
+ * @param input_voltage_1  
+ * @param input_current_1  
+ * @param output_voltage_1  
+ * @param output_current_1  
+ * @param temperature_1  
+ * @param input_voltage_2  
+ * @param input_current_2  
+ * @param output_voltage_2  
+ * @param output_current_2  
+ * @param temperature_2  
  */
 #ifdef MAVLINK_USE_CONVENIENCE_FUNCTIONS
 
-static inline void mavlink_msg_mppt_status_send(mavlink_channel_t chan, uint64_t timestamp, float input_voltage, float input_current, float output_voltage, float output_current)
+static inline void mavlink_msg_mppt_status_send(mavlink_channel_t chan, uint64_t timestamp, float input_voltage_1, float input_current_1, float output_voltage_1, float output_current_1, float temperature_1, float input_voltage_2, float input_current_2, float output_voltage_2, float output_current_2, float temperature_2)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char buf[MAVLINK_MSG_ID_MPPT_STATUS_LEN];
     _mav_put_uint64_t(buf, 0, timestamp);
-    _mav_put_float(buf, 8, input_voltage);
-    _mav_put_float(buf, 12, input_current);
-    _mav_put_float(buf, 16, output_voltage);
-    _mav_put_float(buf, 20, output_current);
+    _mav_put_float(buf, 8, input_voltage_1);
+    _mav_put_float(buf, 12, input_current_1);
+    _mav_put_float(buf, 16, output_voltage_1);
+    _mav_put_float(buf, 20, output_current_1);
+    _mav_put_float(buf, 24, temperature_1);
+    _mav_put_float(buf, 28, input_voltage_2);
+    _mav_put_float(buf, 32, input_current_2);
+    _mav_put_float(buf, 36, output_voltage_2);
+    _mav_put_float(buf, 40, output_current_2);
+    _mav_put_float(buf, 44, temperature_2);
 
     _mav_finalize_message_chan_send(chan, MAVLINK_MSG_ID_MPPT_STATUS, buf, MAVLINK_MSG_ID_MPPT_STATUS_MIN_LEN, MAVLINK_MSG_ID_MPPT_STATUS_LEN, MAVLINK_MSG_ID_MPPT_STATUS_CRC);
 #else
     mavlink_mppt_status_t packet;
     packet.timestamp = timestamp;
-    packet.input_voltage = input_voltage;
-    packet.input_current = input_current;
-    packet.output_voltage = output_voltage;
-    packet.output_current = output_current;
+    packet.input_voltage_1 = input_voltage_1;
+    packet.input_current_1 = input_current_1;
+    packet.output_voltage_1 = output_voltage_1;
+    packet.output_current_1 = output_current_1;
+    packet.temperature_1 = temperature_1;
+    packet.input_voltage_2 = input_voltage_2;
+    packet.input_current_2 = input_current_2;
+    packet.output_voltage_2 = output_voltage_2;
+    packet.output_current_2 = output_current_2;
+    packet.temperature_2 = temperature_2;
 
     _mav_finalize_message_chan_send(chan, MAVLINK_MSG_ID_MPPT_STATUS, (const char *)&packet, MAVLINK_MSG_ID_MPPT_STATUS_MIN_LEN, MAVLINK_MSG_ID_MPPT_STATUS_LEN, MAVLINK_MSG_ID_MPPT_STATUS_CRC);
 #endif
@@ -257,7 +347,7 @@ static inline void mavlink_msg_mppt_status_send(mavlink_channel_t chan, uint64_t
 static inline void mavlink_msg_mppt_status_send_struct(mavlink_channel_t chan, const mavlink_mppt_status_t* mppt_status)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
-    mavlink_msg_mppt_status_send(chan, mppt_status->timestamp, mppt_status->input_voltage, mppt_status->input_current, mppt_status->output_voltage, mppt_status->output_current);
+    mavlink_msg_mppt_status_send(chan, mppt_status->timestamp, mppt_status->input_voltage_1, mppt_status->input_current_1, mppt_status->output_voltage_1, mppt_status->output_current_1, mppt_status->temperature_1, mppt_status->input_voltage_2, mppt_status->input_current_2, mppt_status->output_voltage_2, mppt_status->output_current_2, mppt_status->temperature_2);
 #else
     _mav_finalize_message_chan_send(chan, MAVLINK_MSG_ID_MPPT_STATUS, (const char *)mppt_status, MAVLINK_MSG_ID_MPPT_STATUS_MIN_LEN, MAVLINK_MSG_ID_MPPT_STATUS_LEN, MAVLINK_MSG_ID_MPPT_STATUS_CRC);
 #endif
@@ -271,24 +361,36 @@ static inline void mavlink_msg_mppt_status_send_struct(mavlink_channel_t chan, c
   is usually the receive buffer for the channel, and allows a reply to an
   incoming message with minimum stack space usage.
  */
-static inline void mavlink_msg_mppt_status_send_buf(mavlink_message_t *msgbuf, mavlink_channel_t chan,  uint64_t timestamp, float input_voltage, float input_current, float output_voltage, float output_current)
+static inline void mavlink_msg_mppt_status_send_buf(mavlink_message_t *msgbuf, mavlink_channel_t chan,  uint64_t timestamp, float input_voltage_1, float input_current_1, float output_voltage_1, float output_current_1, float temperature_1, float input_voltage_2, float input_current_2, float output_voltage_2, float output_current_2, float temperature_2)
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     char *buf = (char *)msgbuf;
     _mav_put_uint64_t(buf, 0, timestamp);
-    _mav_put_float(buf, 8, input_voltage);
-    _mav_put_float(buf, 12, input_current);
-    _mav_put_float(buf, 16, output_voltage);
-    _mav_put_float(buf, 20, output_current);
+    _mav_put_float(buf, 8, input_voltage_1);
+    _mav_put_float(buf, 12, input_current_1);
+    _mav_put_float(buf, 16, output_voltage_1);
+    _mav_put_float(buf, 20, output_current_1);
+    _mav_put_float(buf, 24, temperature_1);
+    _mav_put_float(buf, 28, input_voltage_2);
+    _mav_put_float(buf, 32, input_current_2);
+    _mav_put_float(buf, 36, output_voltage_2);
+    _mav_put_float(buf, 40, output_current_2);
+    _mav_put_float(buf, 44, temperature_2);
 
     _mav_finalize_message_chan_send(chan, MAVLINK_MSG_ID_MPPT_STATUS, buf, MAVLINK_MSG_ID_MPPT_STATUS_MIN_LEN, MAVLINK_MSG_ID_MPPT_STATUS_LEN, MAVLINK_MSG_ID_MPPT_STATUS_CRC);
 #else
     mavlink_mppt_status_t *packet = (mavlink_mppt_status_t *)msgbuf;
     packet->timestamp = timestamp;
-    packet->input_voltage = input_voltage;
-    packet->input_current = input_current;
-    packet->output_voltage = output_voltage;
-    packet->output_current = output_current;
+    packet->input_voltage_1 = input_voltage_1;
+    packet->input_current_1 = input_current_1;
+    packet->output_voltage_1 = output_voltage_1;
+    packet->output_current_1 = output_current_1;
+    packet->temperature_1 = temperature_1;
+    packet->input_voltage_2 = input_voltage_2;
+    packet->input_current_2 = input_current_2;
+    packet->output_voltage_2 = output_voltage_2;
+    packet->output_current_2 = output_current_2;
+    packet->temperature_2 = temperature_2;
 
     _mav_finalize_message_chan_send(chan, MAVLINK_MSG_ID_MPPT_STATUS, (const char *)packet, MAVLINK_MSG_ID_MPPT_STATUS_MIN_LEN, MAVLINK_MSG_ID_MPPT_STATUS_LEN, MAVLINK_MSG_ID_MPPT_STATUS_CRC);
 #endif
@@ -303,7 +405,7 @@ static inline void mavlink_msg_mppt_status_send_buf(mavlink_message_t *msgbuf, m
 /**
  * @brief Get field timestamp from mppt_status message
  *
- * @return  Timestamp (us)
+ * @return  
  */
 static inline uint64_t mavlink_msg_mppt_status_get_timestamp(const mavlink_message_t* msg)
 {
@@ -311,43 +413,103 @@ static inline uint64_t mavlink_msg_mppt_status_get_timestamp(const mavlink_messa
 }
 
 /**
- * @brief Get field input_voltage from mppt_status message
+ * @brief Get field input_voltage_1 from mppt_status message
  *
- * @return  Input Voltage (V)
+ * @return  
  */
-static inline float mavlink_msg_mppt_status_get_input_voltage(const mavlink_message_t* msg)
+static inline float mavlink_msg_mppt_status_get_input_voltage_1(const mavlink_message_t* msg)
 {
     return _MAV_RETURN_float(msg,  8);
 }
 
 /**
- * @brief Get field input_current from mppt_status message
+ * @brief Get field input_current_1 from mppt_status message
  *
- * @return  Input Current (A)
+ * @return  
  */
-static inline float mavlink_msg_mppt_status_get_input_current(const mavlink_message_t* msg)
+static inline float mavlink_msg_mppt_status_get_input_current_1(const mavlink_message_t* msg)
 {
     return _MAV_RETURN_float(msg,  12);
 }
 
 /**
- * @brief Get field output_voltage from mppt_status message
+ * @brief Get field output_voltage_1 from mppt_status message
  *
- * @return  Output Voltage (V)
+ * @return  
  */
-static inline float mavlink_msg_mppt_status_get_output_voltage(const mavlink_message_t* msg)
+static inline float mavlink_msg_mppt_status_get_output_voltage_1(const mavlink_message_t* msg)
 {
     return _MAV_RETURN_float(msg,  16);
 }
 
 /**
- * @brief Get field output_current from mppt_status message
+ * @brief Get field output_current_1 from mppt_status message
  *
- * @return  Output Current (A)
+ * @return  
  */
-static inline float mavlink_msg_mppt_status_get_output_current(const mavlink_message_t* msg)
+static inline float mavlink_msg_mppt_status_get_output_current_1(const mavlink_message_t* msg)
 {
     return _MAV_RETURN_float(msg,  20);
+}
+
+/**
+ * @brief Get field temperature_1 from mppt_status message
+ *
+ * @return  
+ */
+static inline float mavlink_msg_mppt_status_get_temperature_1(const mavlink_message_t* msg)
+{
+    return _MAV_RETURN_float(msg,  24);
+}
+
+/**
+ * @brief Get field input_voltage_2 from mppt_status message
+ *
+ * @return  
+ */
+static inline float mavlink_msg_mppt_status_get_input_voltage_2(const mavlink_message_t* msg)
+{
+    return _MAV_RETURN_float(msg,  28);
+}
+
+/**
+ * @brief Get field input_current_2 from mppt_status message
+ *
+ * @return  
+ */
+static inline float mavlink_msg_mppt_status_get_input_current_2(const mavlink_message_t* msg)
+{
+    return _MAV_RETURN_float(msg,  32);
+}
+
+/**
+ * @brief Get field output_voltage_2 from mppt_status message
+ *
+ * @return  
+ */
+static inline float mavlink_msg_mppt_status_get_output_voltage_2(const mavlink_message_t* msg)
+{
+    return _MAV_RETURN_float(msg,  36);
+}
+
+/**
+ * @brief Get field output_current_2 from mppt_status message
+ *
+ * @return  
+ */
+static inline float mavlink_msg_mppt_status_get_output_current_2(const mavlink_message_t* msg)
+{
+    return _MAV_RETURN_float(msg,  40);
+}
+
+/**
+ * @brief Get field temperature_2 from mppt_status message
+ *
+ * @return  
+ */
+static inline float mavlink_msg_mppt_status_get_temperature_2(const mavlink_message_t* msg)
+{
+    return _MAV_RETURN_float(msg,  44);
 }
 
 /**
@@ -360,10 +522,16 @@ static inline void mavlink_msg_mppt_status_decode(const mavlink_message_t* msg, 
 {
 #if MAVLINK_NEED_BYTE_SWAP || !MAVLINK_ALIGNED_FIELDS
     mppt_status->timestamp = mavlink_msg_mppt_status_get_timestamp(msg);
-    mppt_status->input_voltage = mavlink_msg_mppt_status_get_input_voltage(msg);
-    mppt_status->input_current = mavlink_msg_mppt_status_get_input_current(msg);
-    mppt_status->output_voltage = mavlink_msg_mppt_status_get_output_voltage(msg);
-    mppt_status->output_current = mavlink_msg_mppt_status_get_output_current(msg);
+    mppt_status->input_voltage_1 = mavlink_msg_mppt_status_get_input_voltage_1(msg);
+    mppt_status->input_current_1 = mavlink_msg_mppt_status_get_input_current_1(msg);
+    mppt_status->output_voltage_1 = mavlink_msg_mppt_status_get_output_voltage_1(msg);
+    mppt_status->output_current_1 = mavlink_msg_mppt_status_get_output_current_1(msg);
+    mppt_status->temperature_1 = mavlink_msg_mppt_status_get_temperature_1(msg);
+    mppt_status->input_voltage_2 = mavlink_msg_mppt_status_get_input_voltage_2(msg);
+    mppt_status->input_current_2 = mavlink_msg_mppt_status_get_input_current_2(msg);
+    mppt_status->output_voltage_2 = mavlink_msg_mppt_status_get_output_voltage_2(msg);
+    mppt_status->output_current_2 = mavlink_msg_mppt_status_get_output_current_2(msg);
+    mppt_status->temperature_2 = mavlink_msg_mppt_status_get_temperature_2(msg);
 #else
         uint8_t len = msg->len < MAVLINK_MSG_ID_MPPT_STATUS_LEN? msg->len : MAVLINK_MSG_ID_MPPT_STATUS_LEN;
         memset(mppt_status, 0, MAVLINK_MSG_ID_MPPT_STATUS_LEN);

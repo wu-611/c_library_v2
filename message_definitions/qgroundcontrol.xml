@@ -5,16 +5,18 @@
         <messages>
 
                 <message id="12922" name="MPPT_STATUS">
-                    <description>MPPT STATUS</description>
-                    <field type="uint64_t" name="timestamp"></field>
-                    <field type="float" name="input_voltage_1"></field>
-                    <field type="float" name="input_current_1"></field>
-                    <field type="float" name="output_voltage_1"></field>
-                    <field type="float" name="output_current_1"></field>
-                    <field type="float" name="input_voltage_2"></field>
-                    <field type="float" name="input_current_2"></field>
-                    <field type="float" name="output_voltage_2"></field>
-                    <field type="float" name="output_current_2"></field>
+                <description>MPPT STATUS</description>
+                <field type="uint64_t" name="timestamp"></field>
+                <field type="float" name="input_voltage_1"></field>
+                <field type="float" name="input_current_1"></field>
+                <field type="float" name="output_voltage_1"></field>
+                <field type="float" name="output_current_1"></field>
+                <field type="float" name="temperature_1"></field>
+                <field type="float" name="input_voltage_2"></field>
+                <field type="float" name="input_current_2"></field>
+                <field type="float" name="output_voltage_2"></field>
+                <field type="float" name="output_current_2"></field>
+                <field type="float" name="temperature_2"></field>
         </message>
     </messages>
 </mavlink>
